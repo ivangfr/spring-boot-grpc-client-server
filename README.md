@@ -60,16 +60,16 @@ flowchart LR
 - [`Java 25`](https://www.oracle.com/java/technologies/downloads/#java25) or higher;
 - A containerization tool (e.g., [`Docker`](https://www.docker.com), [`Podman`](https://podman.io), etc.)
 
-## Start PostgreSQL Docker container
+## Start PostgreSQL container
 
-Run the command below to start the `postgres` Docker container
+Run the command below to start the `postgres` container
 ```bash
-docker run -d --name postgres \
+podman run -d --name postgres \
   -p 5432:5432 \
   -e POSTGRES_USER=postgres \
   -e POSTGRES_PASSWORD=postgres \
   -e POSTGRES_DB=moviesdb \
-  postgres:18.4
+  postgres:19.0
 ```
 
 ## Running applications
@@ -95,9 +95,9 @@ docker run -d --name postgres \
 ## Shutdown
 
 - To stop the applications, go to the terminals where they are running and press `Ctrl+C`.
-- To stop the `postgres` Docker container, run:
+- To stop the `postgres` container, run:
   ```bash
-  docker rm -fv postgres
+  podman rm -fv postgres
   ```
 
 ## Running Tests

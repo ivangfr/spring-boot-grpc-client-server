@@ -57,11 +57,9 @@ class MovieGrpcServiceTest {
 
     TestStreamObserver<MovieProto.Movie> observer = new TestStreamObserver<>();
 
-    assertThatThrownBy(
-            () ->
-                movieGrpcService.getMovies(
-                    MovieProto.GetMoviesRequest.newBuilder().setPage(0).setSize(5).build(),
-                    observer))
+    assertThatThrownBy(() ->
+            movieGrpcService.getMovies(
+                MovieProto.GetMoviesRequest.newBuilder().setPage(0).setSize(5).build(), observer))
         .isInstanceOf(RuntimeException.class)
         .hasMessage("DB error");
   }
@@ -88,11 +86,9 @@ class MovieGrpcServiceTest {
 
     TestStreamObserver<MovieProto.Movie> observer = new TestStreamObserver<>();
 
-    assertThatThrownBy(
-            () ->
-                movieGrpcService.getMovie(
-                    MovieProto.GetMovieRequest.newBuilder().setImdbId("not-found").build(),
-                    observer))
+    assertThatThrownBy(() ->
+            movieGrpcService.getMovie(
+                MovieProto.GetMovieRequest.newBuilder().setImdbId("not-found").build(), observer))
         .isInstanceOf(MovieNotFoundException.class)
         .hasMessage("Movie with id 'not-found' not found");
   }
@@ -125,16 +121,15 @@ class MovieGrpcServiceTest {
 
     TestStreamObserver<MovieProto.Movie> observer = new TestStreamObserver<>();
 
-    assertThatThrownBy(
-            () ->
-                movieGrpcService.createMovie(
-                    MovieProto.CreateMovieRequest.newBuilder()
-                        .setImdbId("tt001")
-                        .setTitle("New Movie")
-                        .setYear(2024)
-                        .setGenre(MovieProto.Genre.ACTION)
-                        .build(),
-                    observer))
+    assertThatThrownBy(() ->
+            movieGrpcService.createMovie(
+                MovieProto.CreateMovieRequest.newBuilder()
+                    .setImdbId("tt001")
+                    .setTitle("New Movie")
+                    .setYear(2024)
+                    .setGenre(MovieProto.Genre.ACTION)
+                    .build(),
+                observer))
         .isInstanceOf(MovieAlreadyExistsException.class)
         .hasMessage("Movie with id 'tt001' already exists");
   }
@@ -146,16 +141,15 @@ class MovieGrpcServiceTest {
 
     TestStreamObserver<MovieProto.Movie> observer = new TestStreamObserver<>();
 
-    assertThatThrownBy(
-            () ->
-                movieGrpcService.createMovie(
-                    MovieProto.CreateMovieRequest.newBuilder()
-                        .setImdbId("tt001")
-                        .setTitle("New Movie")
-                        .setYear(2024)
-                        .setGenre(MovieProto.Genre.ACTION)
-                        .build(),
-                    observer))
+    assertThatThrownBy(() ->
+            movieGrpcService.createMovie(
+                MovieProto.CreateMovieRequest.newBuilder()
+                    .setImdbId("tt001")
+                    .setTitle("New Movie")
+                    .setYear(2024)
+                    .setGenre(MovieProto.Genre.ACTION)
+                    .build(),
+                observer))
         .isInstanceOf(RuntimeException.class)
         .hasMessage("Unexpected error");
   }
@@ -192,11 +186,10 @@ class MovieGrpcServiceTest {
 
     TestStreamObserver<MovieProto.Movie> observer = new TestStreamObserver<>();
 
-    assertThatThrownBy(
-            () ->
-                movieGrpcService.updateMovie(
-                    MovieProto.UpdateMovieRequest.newBuilder().setImdbId("not-found").build(),
-                    observer))
+    assertThatThrownBy(() ->
+            movieGrpcService.updateMovie(
+                MovieProto.UpdateMovieRequest.newBuilder().setImdbId("not-found").build(),
+                observer))
         .isInstanceOf(MovieNotFoundException.class)
         .hasMessage("Movie with id 'not-found' not found");
   }
@@ -224,11 +217,10 @@ class MovieGrpcServiceTest {
 
     TestStreamObserver<MovieProto.Movie> observer = new TestStreamObserver<>();
 
-    assertThatThrownBy(
-            () ->
-                movieGrpcService.deleteMovie(
-                    MovieProto.DeleteMovieRequest.newBuilder().setImdbId("not-found").build(),
-                    observer))
+    assertThatThrownBy(() ->
+            movieGrpcService.deleteMovie(
+                MovieProto.DeleteMovieRequest.newBuilder().setImdbId("not-found").build(),
+                observer))
         .isInstanceOf(MovieNotFoundException.class)
         .hasMessage("Movie with id 'not-found' not found");
   }
