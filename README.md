@@ -64,7 +64,7 @@ flowchart LR
 
 Run the command below to start the `postgres` container
 ```bash
-podman run -d --name postgres \
+docker run -d --name postgres \
   -p 5432:5432 \
   -e POSTGRES_USER=postgres \
   -e POSTGRES_PASSWORD=postgres \
@@ -97,7 +97,7 @@ podman run -d --name postgres \
 - To stop the applications, go to the terminals where they are running and press `Ctrl+C`.
 - To stop the `postgres` container, run:
   ```bash
-  podman rm -fv postgres
+  docker rm -fv postgres
   ```
 
 ## Running Tests
