@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.ivanfranchin.moviegrpcclient.proto.MovieProto;
 import org.junit.jupiter.api.Test;
 
-class MovieResponseTest {
+class MovieResponseTests {
 
   @Test
   void fromShouldMapProtoToRecord() {
