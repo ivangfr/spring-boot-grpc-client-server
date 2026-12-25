@@ -23,7 +23,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 @ExtendWith(SpringExtension.class)
 @Import(MovieService.class)
-class MovieServiceTest {
+class MovieServiceTests {
 
   @MockitoBean private MovieRepository movieRepository;
 

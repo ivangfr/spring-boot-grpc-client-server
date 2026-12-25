@@ -18,7 +18,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-class MovieServiceGrpcClientTest {
+class MovieServiceGrpcClientTests {
 
   private static ManagedChannel channel;
   private static io.grpc.Server server;

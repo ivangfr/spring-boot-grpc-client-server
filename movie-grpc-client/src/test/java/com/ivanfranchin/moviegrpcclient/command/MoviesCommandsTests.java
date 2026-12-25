@@ -12,7 +12,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 @SpringBootTest(properties = "spring.shell.interactive.enabled=false")
-class MoviesCommandsTest {
+class MoviesCommandsTests {
 
   @MockitoBean private MovieServiceGrpcClient movieServiceGrpcClient;
 

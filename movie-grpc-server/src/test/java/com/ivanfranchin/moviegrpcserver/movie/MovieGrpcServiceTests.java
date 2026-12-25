@@ -21,7 +21,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 @ExtendWith(SpringExtension.class)
-class MovieGrpcServiceTest {
+class MovieGrpcServiceTests {
 
   @MockitoBean private MovieService movieService;
 

@@ -7,7 +7,7 @@ import com.ivanfranchin.moviegrpcserver.movie.model.Movie;
 import com.ivanfranchin.moviegrpcserver.proto.MovieProto;
 import org.junit.jupiter.api.Test;
 
-class MovieMapperTest {
+class MovieMapperTests {
 
   @Test
   void fromCreateRequestShouldMapAllFields() {
